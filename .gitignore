@@ -45,3 +45,6 @@ htmlcov/
 *.wav
 *.ogg
 *.mp3
+
+# LMMS 运行时 (setup-lmms.sh 自动下载)
+lmms-install/

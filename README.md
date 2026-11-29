@@ -26,6 +26,23 @@ uv pip install -e ".[theory]"
 uv pip install -e ".[all]"
 ```
 
+## Headless Setup (无头环境一键部署)
+
+服务器 / SSH / CI 等无显示器环境，运行一次自举脚本即可获得可用的 LMMS 运行时（无需编译源码）：
+
+```bash
+./scripts/setup-lmms.sh
+```
+
+脚本行为：
+1. 按 `LMMS_PATH` → 系统 `lmms` → `lmms-install/bin/lmms` 顺序探测，命中即退出
+2. 都没有时，自动下载 LMMS 官方 Release 的 AppImage（默认 `1.3.0-alpha.2`，`LMMS_VERSION` 可覆盖），断点续传 + sha256 校验
+3. 解包到仓库内 `lmms-install/`（自动处理 zstd squashfs 与 AppImageLauncher 劫持两个坑），生成离屏渲染包装器
+
+之后 `lmms render` 完全无头（无需显示器/声卡）；本仓库的 `LMMSCli` 会自动发现该安装，也可显式 `export LMMS_PATH=$PWD/lmms-install/bin/lmms`。
+
+依赖：`curl`、`python3`（偏移扫描）；可选 `unsquashfs`（zstd AppImage 自动回退解包需要）、`ffmpeg`（渲染片段裁剪）。
+
 ## Usage
 
 ### As MCP Server
