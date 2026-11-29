@@ -19,7 +19,13 @@ class LMMSCli:
 
     def _find_lmms(self) -> str:
         """Find LMMS executable in PATH or common locations."""
-        # Check common project-local locations first
+        # Check environment variable first
+        import os
+        env_path = os.environ.get("LMMS_PATH")
+        if env_path and Path(env_path).exists():
+            return env_path
+
+        # Check common project-local locations
         local_paths = [
             Path(__file__).parent.parent.parent.parent.parent / "lmms-install" / "bin" / "lmms",
             Path.home() / "projects" / "lmms-ai" / "lmms-install" / "bin" / "lmms",
